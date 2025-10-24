@@ -1,231 +1,228 @@
 :root {
-	--primary: #EA40A4;
-	--business: #3A82EE;
-	--personal: var(--primary);
-	--light: #EEE;
-	--grey: #888;
-	--dark: #313154;
-	--danger: #ff5b57;
-
-	--shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-
-	--business-glow: 0px 0px 4px rgba(58, 130, 238, 0.75);
-	--personal-glow: 0px 0px 4px rgba(234, 64, 164, 0.75);
+	--bg-color: #f7f9fc;
+	--card-bg: #ffffff;
+	--text-dark: #2c3e50;
+	--text-light: #808080;
+	--purple-light: #b976ff;
+	--purple-dark: #7a00ff;
+	--pink-light: #ff76b9;
+	--border-color: #e5e5e5;
+	--border-radius-large: 1.5rem;
+	--border-radius-small: 0.75rem;
+	--shadow-light: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
 * {
+	box-sizing: border-box;
 	margin: 0;
 	padding: 0;
-	box-sizing: border-box;
-	font-family: 'montserrat', sans-serif;
-}
-
-input:not([type="radio"]):not([type="checkbox"]), button {
-	appearance: none;
-	border: none;
-	outline: none;
-	background: none;
-	cursor: initial;
+	font-family: 'Arial', sans-serif;
+	/* Change this to your preferred font */
 }
 
 body {
-	background: var(--light);
-	color: var(--dark);
+	background-color: var(--bg-color);
+	color: var(--text-dark);
 }
 
-section {
-	margin-top: 2rem;
+.app {
+	max-width: 600px;
+	margin: 2rem auto;
+	padding: 0 1rem;
+}
+
+/* --- Header Section --- */
+.header-section {
+	text-align: center;
 	margin-bottom: 2rem;
-	padding-left: 1.5rem;
-	padding-right: 1.5em;
 }
 
-h3 {
-	color: var(--dark);
+.logo {
+	font-size: 2.5rem;
+	font-weight: 900;
+	/* Gradient text effect */
+	background: linear-gradient(90deg, var(--purple-dark), var(--pink-light));
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
+
+.tagline {
 	font-size: 1rem;
-	font-weight: 400;
-	margin-bottom: 0.5rem;
+	color: var(--text-light);
+	margin-top: 0.5rem;
 }
 
-h4 {
-	color: var(--grey);
-	font-size: 0.875rem;
-	font-weight: 700;
-	margin-bottom: 0.5rem;
-}
-
-.greeting .title {
+/* --- Stats Section --- */
+.stats-section {
 	display: flex;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-bottom: 2rem;
 }
 
-.greeting .title input {
-	margin-left: 0.5rem;
-	flex: 1 1 0%;
-	min-width: 0;
+.stat-card {
+	flex: 1;
+	background-color: var(--card-bg);
+	padding: 1rem;
+	border-radius: var(--border-radius-small);
+	box-shadow: var(--shadow-light);
+	text-align: center;
 }
 
-.greeting .title,
-.greeting .title input {
-	color: var(--dark);
+.stat-card .label {
+	display: block;
+	font-size: 0.75rem;
+	color: var(--text-light);
+	margin-bottom: 0.25rem;
+}
+
+.stat-card .value {
 	font-size: 1.5rem;
 	font-weight: 700;
+	color: var(--text-dark);
 }
 
-.create-todo input[type="text"] {
-	display: block;
-	width: 100%;
-	font-size: 1.125rem;
-	padding: 1rem 1.5rem;
-	color: var(--dark);
-	background-color: #FFF;
-	border-radius: 0.5rem;
-	box-shadow: var(--shadow);
-	margin-bottom: 1.5rem;
-}
-
-.create-todo .options {
-	display: grid;
-	grid-template-columns: repeat(2, 1fr);
-	grid-gap: 1rem;
-	margin-bottom: 1.5rem;
-}
-
-.create-todo .options label {
+/* --- Task Input Section --- */
+.task-input-form {
 	display: flex;
-	flex-direction: column;
+	background-color: var(--card-bg);
+	border-radius: var(--border-radius-large);
+	overflow: hidden;
+	box-shadow: var(--shadow-light);
+	margin-bottom: 2.5rem;
+}
+
+.task-input-form input {
+	flex-grow: 1;
+	border: none;
+	padding: 1rem 1.5rem;
+	font-size: 1rem;
+	outline: none;
+	background: transparent;
+}
+
+.task-input-form input::placeholder {
+	color: var(--text-light);
+}
+
+.task-input-form .add-button {
+	width: 3rem;
+	height: 3rem;
+	border: none;
+	font-size: 2rem;
+	color: #ffffff;
+	/* Gradient button */
+	background: linear-gradient(45deg, var(--purple-dark), var(--pink-light));
+	cursor: pointer;
+	transition: opacity 0.2s;
+	border-radius: 50%;
+	/* Make the button round */
+	margin: 0.5rem;
+	display: flex;
 	align-items: center;
 	justify-content: center;
-	padding: 1.5rem;
-	background-color: #FFF;
-	border-radius: 0.5rem;
-	box-shadow: var(--shadow);
-	cursor: pointer;
 }
 
-input[type="radio"],
-input[type="checkbox"] {
-	display: none;
+.task-input-form .add-button:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
 }
 
-.bubble {
+/* --- Todo List / Active Tasks Section --- */
+.active-tasks-section h3 {
+	font-size: 1rem;
+	color: var(--text-light);
+	font-weight: 500;
+	margin-bottom: 1rem;
+	text-transform: uppercase;
+}
+
+.todo-item {
 	display: flex;
 	align-items: center;
-	justify-content: center;
-	width: 20px;
-	height: 20px;
-	border-radius: 50%;
-	border: 2px solid var(--business);
-	box-shadow: var(--business-glow);
-}
-
-.bubble.personal {
-	border-color: var(--personal);
-	box-shadow: var(--personal-glow);
-}
-
-.bubble::after {
-	content: "";
-	display: block;
-	opacity: 0;
-	width: 0px;
-	height: 0px;
-	background-color: var(--business);
-	box-shadow: var(--business-glow);
-	border-radius: 50%;
-	transition: 0.2s ease-in-out;
-}
-
-.bubble.personal::after {
-	background-color: var(--personal);
-	box-shadow: var(--personal-glow);
-}
-
-input:checked ~ .bubble::after {
-	width: 10px;
-	height: 10px;
-	opacity: 1;
-}
-
-.create-todo .options label div {
-	color: var(--dark);
-	font-size: 1.125rem;
-	margin-top: 1rem;
-}
-
-.create-todo input[type="submit"] {
-	display: block;
-	width: 100%;
-	font-size: 1.125rem;
+	background-color: var(--card-bg);
 	padding: 1rem 1.5rem;
-	color: #FFF;
-	background-color: var(--primary);
-	border-radius: 0.5rem;
-	box-shadow: var(--personal-glow);
-	cursor: pointer;
-	transition: 0.2s ease-in-out;
-}
-
-.create-todo input[type="submit"]:hover {
-	opacity: 0.75;
-}
-
-.todo-list .list {
-	margin: 1rem 0;
-} 
-
-.todo-list .todo-item {
-	display: flex;
-	align-items: center;
-	background-color: #FFF;
-	padding: 1rem;
-	border-radius: 0.5rem;
-	box-shadow: var(--shadow);
+	border-radius: var(--border-radius-small);
+	box-shadow: var(--shadow-light);
 	margin-bottom: 1rem;
 }
 
-.todo-item label {
+/* Custom Checkbox Styles */
+.checkbox-label {
 	display: block;
-	margin-right: 1rem;
+	position: relative;
 	cursor: pointer;
+	padding-left: 1.5rem;
 }
 
-.todo-item .todo-content {
-	flex: 1 1 0%;
+.checkbox-label input {
+	position: absolute;
+	opacity: 0;
+	cursor: pointer;
+	height: 0;
+	width: 0;
 }
 
-.todo-item .todo-content input {
-	color: var(--dark);
-	font-size: 1.125rem;
+.custom-checkbox {
+	position: absolute;
+	top: 0.1rem;
+	left: 0;
+	height: 1.2rem;
+	width: 1.2rem;
+	background-color: var(--card-bg);
+	border: 2px solid var(--border-color);
+	border-radius: 0.3rem;
+	transition: all 0.2s;
 }
 
-.todo-item .actions {
-	display: flex;
-	align-items: center;
+.checkbox-label input:checked~.custom-checkbox {
+	background: linear-gradient(45deg, var(--purple-dark), var(--pink-light));
+	border: none;
 }
 
-.todo-item .actions button {
+.checkbox-label input:checked~.custom-checkbox:after {
+	content: "";
+	position: absolute;
 	display: block;
-	padding: 0.5rem;
-	border-radius: 0.25rem;
-	color: #FFF;
-	cursor: pointer;
-	transition: 0.2s ease-in-out;
+	left: 4px;
+	top: 0px;
+	width: 5px;
+	height: 10px;
+	border: solid white;
+	border-width: 0 3px 3px 0;
+	transform: rotate(45deg);
 }
 
-.todo-item .actions button:hover {
-	opacity: 0.75;
+/* Todo Content */
+.todo-content {
+	flex-grow: 1;
+	margin: 0 1rem;
 }
 
-.todo-item .actions .edit {
-	margin-right: 0.5rem;
-	background-color: var(--primary);
-}
-
-.todo-item .actions .delete {
-	background-color: var(--danger);
+.todo-content input {
+	border: none;
+	background: transparent;
+	width: 100%;
+	font-size: 1rem;
+	color: var(--text-dark);
+	outline: none;
 }
 
 .todo-item.done .todo-content input {
 	text-decoration: line-through;
-	color: var(--grey);
+	color: var(--text-light);
+}
+
+/* Actions */
+.actions button {
+	background: none;
+	border: none;
+	cursor: pointer;
+	color: var(--text-light);
+	font-size: 1.1rem;
+}
+
+.actions .delete {
+	color: #ff6b6b;
+	/* Soft red for delete */
 }

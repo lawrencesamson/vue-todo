@@ -1,127 +1,130 @@
 <script setup>
 import { ref, onMounted, computed, watch } from 'vue'
+import Chatbot from './components/Chatbot.vue'
 
 const todos = ref([])
 const name = ref('')
 
 const input_content = ref('')
-const input_category = ref(null)
+const input_category = ref('personal')
 
-const todos_asc = computed(() => todos.value.sort((a,b) =>{
-	return a.createdAt - b.createdAt
+const todos_asc = computed(() => [...todos.value].sort((a,b) =>{
+    return a.createdAt - b.createdAt
 }))
 
+const totalTasks = computed(() => todos.value.length)
+const completedTasks = computed(() => todos.value.filter(t => t.done).length)
+const progressPercentage = computed(() => {
+    if (totalTasks.value === 0) return 0
+    return Math.round((completedTasks.value / totalTasks.value) * 100)
+})
+
 watch(name, (newVal) => {
-	localStorage.setItem('name', newVal)
+    localStorage.setItem('name', newVal)
 })
 
 watch(todos, (newVal) => {
-	localStorage.setItem('todos', JSON.stringify(newVal))
+    localStorage.setItem('todos', JSON.stringify(newVal))
 }, {
-	deep: true
+    deep: true
 })
 
 const addTodo = () => {
-	if (input_content.value.trim() === '' || input_category.value === null) {
-		return
-	}
+    if (input_content.value.trim() === '') {
+        return
+    }
 
-	todos.value.push({
-		content: input_content.value,
-		category: input_category.value,
-		done: false,
-		editable: false,
-		createdAt: new Date().getTime()
-	})
+    todos.value.push({
+        content: input_content.value,
+        category: input_category.value,
+        done: false,
+        editable: false, 
+        createdAt: new Date().getTime()
+    })
+    input_content.value = ''
+}
+
+const toggleEdit = (todo) => {
+    todo.editable = !todo.editable
 }
 
 const removeTodo = (todo) => {
-	todos.value = todos.value.filter((t) => t !== todo)
+    todos.value = todos.value.filter((t) => t !== todo)
 }
 
 onMounted(() => {
-	name.value = localStorage.getItem('name') || ''
-	todos.value = JSON.parse(localStorage.getItem('todos')) || []
+    name.value = localStorage.getItem('name') || ''
+    todos.value = JSON.parse(localStorage.getItem('todos')) || []
+    todos.value.forEach(todo => {
+        if (typeof todo.editable === 'undefined') {
+            todo.editable = false
+        }
+    })
 })
 </script>
 
 <template>
-	<main class="app">
-		
-		<section class="greeting">
-			<h2 class="title">
-				What's up, <input type="text" id="name" placeholder="Name here" v-model="name">
-			</h2>
-		</section>
+    <main class="app">
+        
+        <header class="header-section">
+            <h1 class="logo">TaskFlow</h1>
+            <p class="tagline">Organize your day with style</p>
+        </header>
 
-		<section class="create-todo">
-			<h3>CREATE A TODO</h3>
+        <section class="stats-section">
+            <div class="stat-card">
+                <span class="label">TOTAL TASKS</span>
+                <span class="value">{{ totalTasks }}</span>
+            </div>
+            <div class="stat-card">
+                <span class="label">COMPLETED</span>
+                <span class="value">{{ completedTasks }}</span>
+            </div>
+            <div class="stat-card">
+                <span class="label">PROGRESS</span>
+                <span class="value">{{ progressPercentage }}%</span>
+            </div>
+        </section>
 
-			<form id="new-todo-form" @submit.prevent="addTodo">
-				<h4>What's on your todo list?</h4>
-				<input 
-					type="text" 
-					name="content" 
-					id="content" 
-					placeholder="e.g. make a video"
-					v-model="input_content" />
-				
-				<h4>Pick a category</h4>
-				<div class="options">
+        <section class="task-input-section">
+            <form @submit.prevent="addTodo" class="task-input-form">
+                <input 
+                    type="text" 
+                    placeholder="Add a new task..."
+                    v-model="input_content" />
+                <button type="submit" :disabled="!input_content.trim()" class="add-button">+</button>
+            </form>
+        </section>
 
-					<label>
-						<input 
-							type="radio" 
-							name="category" 
-							id="category1" 
-							value="business"
-							v-model="input_category" />
-						<span class="bubble business"></span>
-						<div>Business</div>
-					</label>
+        <section class="todo-list active-tasks-section">
+            <h3>ACTIVE TASKS</h3>
+            <div class="list" id="todo-list">
 
-					<label>
-						<input 
-							type="radio" 
-							name="category" 
-							id="category2" 
-							value="personal"
-							v-model="input_category" />
-						<span class="bubble personal"></span>
-						<div>Personal</div>
-					</label>
+                <div v-for="todo in todos_asc" :key="todo.createdAt" :class="`todo-item ${todo.done && 'done'}`">
+                    <label class="checkbox-label">
+                        <input type="checkbox" v-model="todo.done" />
+                        <span class="custom-checkbox"></span>
+                    </label>
 
-				</div>
+                    <div class="todo-content">
+                        <input 
+                            type="text" 
+                            v-model="todo.content"
+                            :readonly="!todo.editable" 
+                            :class="{ 'editable': todo.editable }" 
+                        />
+                    </div>
 
-				<input type="submit" value="Add todo" />
-			</form>
-		</section>
-
-		<section class="todo-list">
-			<h3>TODO LIST</h3>
-			<div class="list" id="todo-list">
-
-				<div v-for="todo in todos_asc" :class="`todo-item ${todo.done && 'done'}`">
-					<label>
-						<input type="checkbox" v-model="todo.done" />
-						<span :class="`bubble ${
-							todo.category == 'business' 
-								? 'business' 
-								: 'personal'
-						}`"></span>
-					</label>
-
-					<div class="todo-content">
-						<input type="text" v-model="todo.content" />
-					</div>
-
-					<div class="actions">
-						<button class="delete" @click="removeTodo(todo)">Delete</button>
-					</div>
-				</div>
-
-			</div>
-		</section>
-
-	</main>
+                    <div class="actions">
+                        <button class="delete" @click="removeTodo(todo)">
+                            X
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <Chatbot />
+    </main>
 </template>
+
